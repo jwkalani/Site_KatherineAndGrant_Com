@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Katherine & Grant save the date, version 26.12.004 -->
+<!-- Katherine & Grant save the date, version 26.12.016 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="26.12.004">
+<meta name="version" content="26.12.016">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Save the Date | Katherine &amp; Grant | June 18, 2027</title>
@@ -80,11 +80,43 @@ html.locked,html.locked body{overflow:hidden;height:100%;overscroll-behavior:non
 #vol{position:absolute;left:50%;top:50%;width:136px;height:28px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:#c4603f;cursor:pointer;touch-action:none}
 @media(max-width:600px){#details{font-size:.85rem;padding:13px 22px}}
 @media(max-height:620px){.card{padding-top:10px;padding-bottom:12px;margin-bottom:4vh}.eyebrow{font-size:1rem}h1{font-size:2.6rem}.date{font-size:1.1rem}#details{margin-top:8px;padding:10px 22px}}
+
+#seal{display:block;margin:clamp(6px,1.4vh,16px) auto 0;padding:0;border:0;background:none;cursor:pointer}
+#seal svg{display:block;width:clamp(84px,14vh,116px);height:auto;overflow:visible;filter:drop-shadow(0 4px 6px rgba(90,20,45,.28))}
+#seal .beat,#seal .wave{transform-origin:50px 46px}
+#seal .beat{animation:beat 2.2s ease-in-out infinite}
+#seal .wave{fill:none;stroke:#b95470;stroke-width:2;vector-effect:non-scaling-stroke;opacity:0;animation:wave 2.2s ease-out .18s infinite}
+#seal .wave.two{animation-delay:.55s}
+#seal text{font:400 31px Allura,'Segoe Script',cursive;fill:#5a1530}
+#seal:hover{scale:1.07}
+#seal.open svg{transform:scale(1.5);opacity:0;transition:transform .7s ease,opacity .7s}
+@keyframes beat{0%{transform:scale(1)}8%{transform:scale(1.17)}16%{transform:scale(1)}25%{transform:scale(1.17)}36%,100%{transform:scale(1)}}
+@keyframes wave{0%{transform:scale(1.02);opacity:.85}45%,100%{transform:scale(1.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){#seal .beat,#seal .wave{animation:none}}
+#stage{position:fixed;left:0;right:0;top:0;bottom:var(--barh,0px);z-index:40;background:#141110}#stage iframe{display:block;width:100%;height:100%;border:0}
+#dock{position:fixed;left:0;right:0;bottom:0;height:var(--barh,0px);z-index:45;background:#fff6ec;border-top:1px solid #c4603f}
+#bar{position:absolute;left:14px;top:9px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 250px)}
+#bar button{height:40px;padding:0 14px;border:1px solid #c4603f;border-radius:999px;background:#fffaf5;color:#8a3f28;font:400 .72rem 'Nunito Sans',Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+#bar button:hover{background:#c4603f;color:#fff8f0}
+#player{bottom:7px}
+@media(min-width:701px) and (max-width:1600px){#bar button{padding:0 10px;font-size:.66rem;letter-spacing:.05em}#bar{gap:6px}}
+body.entered{padding-bottom:var(--barh)}
+body.entered .hero{height:calc(100vh - var(--barh));height:calc(100svh - var(--barh));min-height:460px}body.entered .hero .card{margin-bottom:14px}
+@media(max-width:700px){#bar{left:8px;right:8px;top:6px;max-width:none;gap:5px;justify-content:center}#bar button{height:32px;padding:0 9px;font-size:.6rem;letter-spacing:.06em}#player{right:50%;transform:translateX(50%)}}
+#stage[hidden],#dock[hidden]{display:none}
+.veil{position:fixed;inset:0;z-index:120;background:rgba(30,16,14,.66);display:flex;align-items:center;justify-content:center;padding:16px}
+.veil[hidden],.veil [hidden]{display:none!important}
+.sheet{position:relative;width:100%;max-width:400px;max-height:94vh;overflow:auto;background:#fff8f0;color:#3b2a3f;border:1px solid #c4603f;border-radius:22px;padding:24px;text-align:center;font:400 .95rem 'Nunito Sans',Arial,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.sheet h2{font:400 1.5rem Marcellus,Georgia,serif;margin:0 0 14px}.sheet form,.sheet .opts{display:flex;flex-direction:column;gap:10px}
+.sheet input:not([type=checkbox]),.sheet select{width:100%;font:inherit;color:inherit;padding:10px 12px;border:1px solid #e3c4b0;border-radius:12px;background:#fff}
+.sheet label{display:flex;flex-direction:column;gap:3px;text-align:left;font-size:.82rem}.sheet label.check{flex-direction:row;gap:8px;align-items:center}
+.sheet button{font:inherit;cursor:pointer;padding:11px 16px;border:1px solid #c4603f;border-radius:999px;background:transparent;color:#8a3f28}
+.sheet button.main{background:#c4603f;color:#fff8f0}.sheet .x{position:absolute;top:10px;right:10px;padding:2px 11px}.sheet small{display:block;margin-top:12px;opacity:.7}
 </style>
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
-<header class="hero"><img src="images/kiss.jpg" width="2200" height="1467" alt="Golden hour" class="bg" style="object-position:50% 18%"><div class="card"><p class="eyebrow">Save the Date</p><h1>Katherine <span>&amp;</span> Grant</h1><p class="date">June 18, 2027</p><button id="details" type="button">Show Me the Details</button></div><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#fff4e8" d="M0 45C240 90 420 0 720 40s480 50 720 0v50H0Z"/></svg></header><section id="s" class="sand"><h2 class="rv">We&rsquo;re getting married!</h2><div class="table"><figure class="pola rv" style="--r:-3deg"><img src="images/gondola.jpg" width="1334" height="1815" alt="She said yes" loading="lazy" data-zoom style="object-position:50% 35%"><figcaption>She said yes</figcaption></figure><figure class="pola rv" style="--r:2.5deg"><img src="images/ring.jpg" width="995" height="1393" alt="Forever looks good on her" loading="lazy" data-zoom style="object-position:50% 30%"><figcaption>Forever looks good on her</figcaption></figure><figure class="pola rv" style="--r:-1.5deg"><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" loading="lazy" data-zoom style="object-position:35% 25%"><figcaption>The bride to be</figcaption></figure><figure class="pola rv" style="--r:3deg"><img src="images/embrace.jpg" width="1024" height="682" alt="Welcome home" loading="lazy" data-zoom style="object-position:55% 30%"><figcaption>Welcome home</figcaption></figure><figure class="pola rv" style="--r:-2.5deg"><img src="images/cap.jpg" width="1789" height="1277" alt="Hold on tight" loading="lazy" data-zoom style="object-position:50% 25%"><figcaption>Hold on tight</figcaption></figure><figure class="pola rv" style="--r:1.5deg"><img src="images/kiss.jpg" width="2200" height="1467" alt="Golden hour" loading="lazy" data-zoom style="object-position:50% 18%"><figcaption>Golden hour</figcaption></figure></div></section><div class="band"><div class="marquee strip"><div class="m-track" style="animation-duration:120s"><div class="m-item"><img src="images/prom.jpg" width="1223" height="2075" alt="Dressed to the nines" data-zoom style="object-position:50% 30%"></div><div class="m-item"><img src="images/diner.jpg" width="1819" height="1615" alt="Date night" data-zoom style="object-position:50% 40%"></div><div class="m-item"><img src="images/party.jpg" width="2200" height="1467" alt="Our favorite people" data-zoom style="object-position:50% 50%"></div><div class="m-item"><img src="images/gondola.jpg" width="1334" height="1815" alt="She said yes" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/pink.jpg" width="1581" height="2200" alt="Pretty in pink" data-zoom style="object-position:50% 25%"></div><div class="m-item"><img src="images/axe.jpg" width="1245" height="1926" alt="Bullseye" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" data-zoom style="object-position:35% 25%"></div><div class="m-item"><img src="images/prom.jpg" width="1223" height="2075" alt="Dressed to the nines" data-zoom style="object-position:50% 30%"></div><div class="m-item"><img src="images/diner.jpg" width="1819" height="1615" alt="Date night" data-zoom style="object-position:50% 40%"></div><div class="m-item"><img src="images/party.jpg" width="2200" height="1467" alt="Our favorite people" data-zoom style="object-position:50% 50%"></div><div class="m-item"><img src="images/gondola.jpg" width="1334" height="1815" alt="She said yes" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/pink.jpg" width="1581" height="2200" alt="Pretty in pink" data-zoom style="object-position:50% 25%"></div><div class="m-item"><img src="images/axe.jpg" width="1245" height="1926" alt="Bullseye" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" data-zoom style="object-position:35% 25%"></div><div class="m-item"><img src="images/prom.jpg" width="1223" height="2075" alt="Dressed to the nines" data-zoom style="object-position:50% 30%"></div><div class="m-item"><img src="images/diner.jpg" width="1819" height="1615" alt="Date night" data-zoom style="object-position:50% 40%"></div><div class="m-item"><img src="images/party.jpg" width="2200" height="1467" alt="Our favorite people" data-zoom style="object-position:50% 50%"></div><div class="m-item"><img src="images/gondola.jpg" width="1334" height="1815" alt="She said yes" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/pink.jpg" width="1581" height="2200" alt="Pretty in pink" data-zoom style="object-position:50% 25%"></div><div class="m-item"><img src="images/axe.jpg" width="1245" height="1926" alt="Bullseye" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" data-zoom style="object-position:35% 25%"></div><div class="m-item"><img src="images/prom.jpg" width="1223" height="2075" alt="Dressed to the nines" data-zoom style="object-position:50% 30%"></div><div class="m-item"><img src="images/diner.jpg" width="1819" height="1615" alt="Date night" data-zoom style="object-position:50% 40%"></div><div class="m-item"><img src="images/party.jpg" width="2200" height="1467" alt="Our favorite people" data-zoom style="object-position:50% 50%"></div><div class="m-item"><img src="images/gondola.jpg" width="1334" height="1815" alt="She said yes" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/pink.jpg" width="1581" height="2200" alt="Pretty in pink" data-zoom style="object-position:50% 25%"></div><div class="m-item"><img src="images/axe.jpg" width="1245" height="1926" alt="Bullseye" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" data-zoom style="object-position:35% 25%"></div></div></div></div><section class="sea"><h2 class="rv">The Adventures So Far</h2><div class="mosaic"><figure class="rv big"><img src="images/embrace.jpg" width="1024" height="682" alt="Welcome home" loading="lazy" data-zoom style="object-position:55% 30%"></figure><figure class="rv tall"><img src="images/prom.jpg" width="1223" height="2075" alt="Dressed to the nines" loading="lazy" data-zoom style="object-position:50% 30%"></figure><figure class="rv "><img src="images/diner.jpg" width="1819" height="1615" alt="Date night" loading="lazy" data-zoom style="object-position:50% 40%"></figure><figure class="rv "><img src="images/axe.jpg" width="1245" height="1926" alt="Bullseye" loading="lazy" data-zoom style="object-position:50% 35%"></figure><figure class="rv big"><img src="images/party.jpg" width="2200" height="1467" alt="Our favorite people" loading="lazy" data-zoom style="object-position:50% 50%"></figure><figure class="rv tall"><img src="images/pink.jpg" width="1581" height="2200" alt="Pretty in pink" loading="lazy" data-zoom style="object-position:50% 25%"></figure><figure class="rv "><img src="images/cap.jpg" width="1789" height="1277" alt="Hold on tight" loading="lazy" data-zoom style="object-position:50% 25%"></figure><figure class="rv "><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" loading="lazy" data-zoom style="object-position:35% 25%"></figure></div></section><section class="sand"><h2 class="rv">Once Upon a Time<small>if they had met as kids</small></h2><div class="table"><figure class="pola rv" style="--r:-3deg"><img src="images/k_school.jpg" width="993" height="896" alt="First day of school" loading="lazy" data-zoom style="object-position:50% 50%"><figcaption>First day of school</figcaption></figure><figure class="pola rv" style="--r:2.5deg"><img src="images/k_venice.jpg" width="1003" height="824" alt="A very early proposal" loading="lazy" data-zoom style="object-position:50% 50%"><figcaption>A very early proposal</figcaption></figure><figure class="pola rv" style="--r:-1.5deg"><img src="images/k_marina.jpg" width="961" height="685" alt="Practice makes perfect" loading="lazy" data-zoom style="object-position:50% 50%"><figcaption>Practice makes perfect</figcaption></figure><figure class="pola rv" style="--r:3deg"><img src="images/k_church.jpg" width="986" height="896" alt="Dress rehearsal" loading="lazy" data-zoom style="object-position:50% 50%"><figcaption>Dress rehearsal</figcaption></figure></div></section><footer><h2 class="rv">See you on the coast of forever</h2><p class="date">June 18, 2027</p><div class="count rv"></div><p class="inv">Formal invitation to follow</p></footer>
+<header class="hero"><img src="images/kiss.jpg" width="2200" height="1467" alt="Golden hour" class="bg" style="object-position:50% 18%"><div class="card"><p class="eyebrow">Save the Date</p><h1>Katherine <span>&amp;</span> Grant</h1><p class="date">June 18, 2027</p><button id="seal" type="button" aria-label="Enter"><svg viewBox="0 0 100 96" aria-hidden="true"><defs><clipPath id="hc"><path d="M50 90C20 71 4 52 4 31C4 16 15 6 29 6C39 6 46 11 50 20C54 11 61 6 71 6C85 6 96 16 96 31C96 52 80 71 50 90Z"/></clipPath></defs><path class="wave" d="M50 90C20 71 4 52 4 31C4 16 15 6 29 6C39 6 46 11 50 20C54 11 61 6 71 6C85 6 96 16 96 31C96 52 80 71 50 90Z"/><path class="wave two" d="M50 90C20 71 4 52 4 31C4 16 15 6 29 6C39 6 46 11 50 20C54 11 61 6 71 6C85 6 96 16 96 31C96 52 80 71 50 90Z"/><g class="beat"><g clip-path="url(#hc)"><rect width="100" height="100" fill="#d98aa0"/><polygon points="0,0 50,20 24,34" fill="#f6c6d3"/><polygon points="50,20 100,0 76,34" fill="#eaa6ba"/><polygon points="0,0 24,34 0,56" fill="#c56480"/><polygon points="100,0 100,56 76,34" fill="#b95470"/><polygon points="24,34 50,20 76,34 66,58 34,58" fill="#f9dbe3"/><polygon points="0,56 24,34 34,58" fill="#e59bb0"/><polygon points="100,56 76,34 66,58" fill="#d77d97"/><polygon points="0,56 34,58 50,95" fill="#a8405e"/><polygon points="100,56 66,58 50,95" fill="#8e2f4c"/><polygon points="34,58 66,58 50,95" fill="#c25f7b"/></g><path d="M50 90C20 71 4 52 4 31C4 16 15 6 29 6C39 6 46 11 50 20C54 11 61 6 71 6C85 6 96 16 96 31C96 52 80 71 50 90Z" fill="none" stroke="#fff" stroke-width="1.8"/><text x="50" y="50" text-anchor="middle">enter</text></g></svg></button></div><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#fff4e8" d="M0 45C240 90 420 0 720 40s480 50 720 0v50H0Z"/></svg></header><section id="s" class="sand"><h2 class="rv">We&rsquo;re getting married!</h2><div class="table"><figure class="pola rv" style="--r:-3deg"><img src="images/gondola.jpg" width="1334" height="1815" alt="She said yes" loading="lazy" data-zoom style="object-position:50% 35%"><figcaption>She said yes</figcaption></figure><figure class="pola rv" style="--r:2.5deg"><img src="images/ring.jpg" width="995" height="1393" alt="Forever looks good on her" loading="lazy" data-zoom style="object-position:50% 30%"><figcaption>Forever looks good on her</figcaption></figure><figure class="pola rv" style="--r:-1.5deg"><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" loading="lazy" data-zoom style="object-position:35% 25%"><figcaption>The bride to be</figcaption></figure><figure class="pola rv" style="--r:3deg"><img src="images/embrace.jpg" width="1024" height="682" alt="Welcome home" loading="lazy" data-zoom style="object-position:55% 30%"><figcaption>Welcome home</figcaption></figure><figure class="pola rv" style="--r:-2.5deg"><img src="images/cap.jpg" width="1789" height="1277" alt="Hold on tight" loading="lazy" data-zoom style="object-position:50% 25%"><figcaption>Hold on tight</figcaption></figure><figure class="pola rv" style="--r:1.5deg"><img src="images/kiss.jpg" width="2200" height="1467" alt="Golden hour" loading="lazy" data-zoom style="object-position:50% 18%"><figcaption>Golden hour</figcaption></figure></div></section><div class="band"><div class="marquee strip"><div class="m-track" style="animation-duration:120s"><div class="m-item"><img src="images/prom.jpg" width="1223" height="2075" alt="Dressed to the nines" data-zoom style="object-position:50% 30%"></div><div class="m-item"><img src="images/diner.jpg" width="1819" height="1615" alt="Date night" data-zoom style="object-position:50% 40%"></div><div class="m-item"><img src="images/party.jpg" width="2200" height="1467" alt="Our favorite people" data-zoom style="object-position:50% 50%"></div><div class="m-item"><img src="images/gondola.jpg" width="1334" height="1815" alt="She said yes" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/pink.jpg" width="1581" height="2200" alt="Pretty in pink" data-zoom style="object-position:50% 25%"></div><div class="m-item"><img src="images/axe.jpg" width="1245" height="1926" alt="Bullseye" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" data-zoom style="object-position:35% 25%"></div><div class="m-item"><img src="images/prom.jpg" width="1223" height="2075" alt="Dressed to the nines" data-zoom style="object-position:50% 30%"></div><div class="m-item"><img src="images/diner.jpg" width="1819" height="1615" alt="Date night" data-zoom style="object-position:50% 40%"></div><div class="m-item"><img src="images/party.jpg" width="2200" height="1467" alt="Our favorite people" data-zoom style="object-position:50% 50%"></div><div class="m-item"><img src="images/gondola.jpg" width="1334" height="1815" alt="She said yes" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/pink.jpg" width="1581" height="2200" alt="Pretty in pink" data-zoom style="object-position:50% 25%"></div><div class="m-item"><img src="images/axe.jpg" width="1245" height="1926" alt="Bullseye" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" data-zoom style="object-position:35% 25%"></div><div class="m-item"><img src="images/prom.jpg" width="1223" height="2075" alt="Dressed to the nines" data-zoom style="object-position:50% 30%"></div><div class="m-item"><img src="images/diner.jpg" width="1819" height="1615" alt="Date night" data-zoom style="object-position:50% 40%"></div><div class="m-item"><img src="images/party.jpg" width="2200" height="1467" alt="Our favorite people" data-zoom style="object-position:50% 50%"></div><div class="m-item"><img src="images/gondola.jpg" width="1334" height="1815" alt="She said yes" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/pink.jpg" width="1581" height="2200" alt="Pretty in pink" data-zoom style="object-position:50% 25%"></div><div class="m-item"><img src="images/axe.jpg" width="1245" height="1926" alt="Bullseye" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" data-zoom style="object-position:35% 25%"></div><div class="m-item"><img src="images/prom.jpg" width="1223" height="2075" alt="Dressed to the nines" data-zoom style="object-position:50% 30%"></div><div class="m-item"><img src="images/diner.jpg" width="1819" height="1615" alt="Date night" data-zoom style="object-position:50% 40%"></div><div class="m-item"><img src="images/party.jpg" width="2200" height="1467" alt="Our favorite people" data-zoom style="object-position:50% 50%"></div><div class="m-item"><img src="images/gondola.jpg" width="1334" height="1815" alt="She said yes" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/pink.jpg" width="1581" height="2200" alt="Pretty in pink" data-zoom style="object-position:50% 25%"></div><div class="m-item"><img src="images/axe.jpg" width="1245" height="1926" alt="Bullseye" data-zoom style="object-position:50% 35%"></div><div class="m-item"><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" data-zoom style="object-position:35% 25%"></div></div></div></div><section class="sea"><h2 class="rv">The Adventures So Far</h2><div class="mosaic"><figure class="rv big"><img src="images/embrace.jpg" width="1024" height="682" alt="Welcome home" loading="lazy" data-zoom style="object-position:55% 30%"></figure><figure class="rv tall"><img src="images/prom.jpg" width="1223" height="2075" alt="Dressed to the nines" loading="lazy" data-zoom style="object-position:50% 30%"></figure><figure class="rv "><img src="images/diner.jpg" width="1819" height="1615" alt="Date night" loading="lazy" data-zoom style="object-position:50% 40%"></figure><figure class="rv "><img src="images/axe.jpg" width="1245" height="1926" alt="Bullseye" loading="lazy" data-zoom style="object-position:50% 35%"></figure><figure class="rv big"><img src="images/party.jpg" width="2200" height="1467" alt="Our favorite people" loading="lazy" data-zoom style="object-position:50% 50%"></figure><figure class="rv tall"><img src="images/pink.jpg" width="1581" height="2200" alt="Pretty in pink" loading="lazy" data-zoom style="object-position:50% 25%"></figure><figure class="rv "><img src="images/cap.jpg" width="1789" height="1277" alt="Hold on tight" loading="lazy" data-zoom style="object-position:50% 25%"></figure><figure class="rv "><img src="images/portrait.jpg" width="2200" height="1467" alt="The bride to be" loading="lazy" data-zoom style="object-position:35% 25%"></figure></div></section><section class="sand"><h2 class="rv">Once Upon a Time<small>if they had met as kids</small></h2><div class="table"><figure class="pola rv" style="--r:-3deg"><img src="images/k_school.jpg" width="993" height="896" alt="First day of school" loading="lazy" data-zoom style="object-position:50% 50%"><figcaption>First day of school</figcaption></figure><figure class="pola rv" style="--r:2.5deg"><img src="images/k_venice.jpg" width="1003" height="824" alt="A very early proposal" loading="lazy" data-zoom style="object-position:50% 50%"><figcaption>A very early proposal</figcaption></figure><figure class="pola rv" style="--r:-1.5deg"><img src="images/k_marina.jpg" width="961" height="685" alt="Practice makes perfect" loading="lazy" data-zoom style="object-position:50% 50%"><figcaption>Practice makes perfect</figcaption></figure><figure class="pola rv" style="--r:3deg"><img src="images/k_church.jpg" width="986" height="896" alt="Dress rehearsal" loading="lazy" data-zoom style="object-position:50% 50%"><figcaption>Dress rehearsal</figcaption></figure></div></section><footer><h2 class="rv">See you on the coast of forever</h2><p class="date">June 18, 2027</p><div class="count rv"></div><p class="inv">Formal invitation to follow</p></footer>
 <div id="lb"><button class="p" aria-label="Previous">&#8249;</button><img src="" alt=""><button class="n" aria-label="Next">&#8250;</button></div>
 <script>
 (function(){
@@ -114,35 +146,122 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))
 <button id="speaker" type="button" aria-label="Volume" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
 <div id="volbox" hidden><input id="vol" type="range" min="0" max="100" value="45" aria-label="Music volume"></div>
 </div>
+<div id="stage" hidden><iframe title="Wedding pages"></iframe></div>
+<div id="auth" class="veil" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="a_title"><button type="button" class="x" id="a_close" aria-label="Close">&times;</button><h2 id="a_title">Join the celebration</h2>
+<div class="opts" id="a_pick"><button type="button" class="main" id="a_new">Create my account</button><button type="button" id="a_old">Login</button><button type="button" id="a_guest">Enter as guest</button></div>
+<form id="a_create" hidden autocomplete="off"><label>First name<input id="c_first" required></label><label>Last name<input id="c_last" required></label>
+<label>Team<select id="c_team" required><option value="">Pick a team</option><option>Katherine</option><option>Grant</option></select></label>
+<label>I am their<select id="c_aff" required><option value="">Pick one</option><option>Mom</option><option>Dad</option><option>Step mom</option><option>Step dad</option><option>Aunt</option><option>Uncle</option><option>Sister</option><option>Brother</option><option>Cousin</option><option>Grandparent</option><option>Friend</option><option>Coworker</option><option>Other</option></select></label>
+<label>In your own words (optional)<input id="c_note" maxlength="120"></label><label>Password<input id="c_pass" type="password" autocomplete="off" required></label>
+<label class="check"><input type="checkbox" id="c_admin">Make me an admin (trial only)</label><button type="submit" class="main">Create my account</button><button type="button" class="a_back">Back</button></form>
+<form id="a_login" hidden autocomplete="off"><label>First name<input id="l_first" required></label><label>Last name<input id="l_last" required></label><label>Password<input id="l_pass" type="password" autocomplete="off" required></label>
+<button type="submit" class="main">Login</button><button type="button" class="a_back">Back</button></form>
+<small>Trial only: any password works, so don't use a real one. Accounts are erased when the site is reopened.</small></div></div>
+<div id="idle" class="veil" hidden><div class="sheet" role="alertdialog" aria-labelledby="i_title"><h2 id="i_title">Are you still there?</h2><p id="i_text"></p><div class="opts" style="margin-top:14px"><button type="button" class="main" id="i_yes">I'm still here</button><button type="button" id="i_no">Sign out</button></div></div></div>
+<div id="dock" hidden><nav id="bar" aria-label="Pages"><button id="b_back" type="button">&larr; Back</button><button id="b_styles" type="button">Welcome Page Styles</button><button id="b_looks" type="button">Celebration Page Styles</button><button id="b_welcome" type="button">Go to Welcome Page</button><button id="b_party" type="button">Go to Celebration Page</button><button id="b_chat" type="button">Chat Box Styles</button></nav></div>
 <script>
 (function(){
-var root=document.documentElement,a=document.getElementById('song'),go=document.getElementById('details'),
-p=document.getElementById('player'),m=document.getElementById('music'),sp=document.getElementById('speaker'),
-box=document.getElementById('volbox'),v=document.getElementById('vol'),ctx,gain,started=false;
+function $(i){return document.getElementById(i)}
+var root=document.documentElement,a=$('song'),seal=$('seal'),p=$('player'),m=$('music'),sp=$('speaker'),box=$('volbox'),v=$('vol'),
+s=$('stage'),f=s.querySelector('iframe'),dock=$('dock'),bar=$('bar'),ctx,gain,started=false;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 scrollTo({top:0,behavior:'instant'});root.classList.add('locked');
-function stop(e){if(root.classList.contains('locked'))e.preventDefault()}
-document.addEventListener('touchmove',stop,{passive:false});
+document.addEventListener('touchmove',function(e){if(root.classList.contains('locked')&&!e.target.closest('.veil'))e.preventDefault()},{passive:false});
 a.volume=.45;
 /* iPhone and iPad ignore a.volume, so there the sound is routed through a volume node */
 var fixed=Math.abs(a.volume-.45)>.01;
 function setVol(){var x=v.value/100;if(gain)gain.gain.value=x;else a.volume=x}
+function label(){m.textContent=a.paused?'Play Music':'Pause Music'}
 function play(){
  if(fixed&&!ctx){var C=window.AudioContext||window.webkitAudioContext;if(C){ctx=new C();gain=ctx.createGain();ctx.createMediaElementSource(a).connect(gain);gain.connect(ctx.destination)}}
- if(ctx)ctx.resume();setVol();var r=a.play();if(r)r.catch(function(){label()})}
-function label(){m.textContent=a.paused?'Play Music':'Pause Music'}
+ if(ctx)ctx.resume();setVol();var r=a.play();if(r)r.catch(label)}
+/* the bottom strip appears the first time they enter, and then stays */
+function fit(){if(dock.hidden)return;root.style.setProperty('--barh',(bar.offsetHeight+18+(innerWidth<=700?52:0))+'px')}
+function start(){p.hidden=false;root.classList.remove('locked');document.body.classList.add('entered');dock.hidden=false;fit();if(!started){started=true;play();label()}}
+addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+
+/* where we are, and where we have been (for the Back button) */
+function full(u){return new URL(u,location.href).href.split('#')[0]}
+var HOME={kg:'home',url:'',sub:''},cur=HOME,past=[],loaded='',party={kg:'main',url:full('main/1_Golden_Hour.html'),sub:'posts'};
+function same(x,y){return x.url===y.url&&x.sub===y.sub}
+function note(e){cur=e;if(e.kg==='main')party={kg:'main',url:e.url,sub:'posts'};$('b_back').disabled=!past.length}
+function open_(e){
+ note(e);
+ if(e.kg==='home'){s.hidden=true;root.style.overflow='';if(loaded)f.contentWindow.location.replace('about:blank');loaded='';return}
+ s.hidden=false;root.style.overflow='hidden';
+ if(loaded===e.url&&e.kg==='main')f.contentWindow.postMessage({kgGo:e.sub},'*');
+ else if(loaded!==e.url)f.contentWindow.location.replace(e.url+(e.sub?'#'+encodeURIComponent(e.sub):''));
+ loaded=e.url}
+function go(e){start();if(same(e,cur))return;past.push(cur);open_(e)}
+function page(kg,u){return {kg:kg,url:full(u),sub:''}}
+$('b_back').onclick=function(){if(past.length)open_(past.pop())};
+$('b_styles').onclick=function(){go(page('styles','styles/index.html'))};
+$('b_looks').onclick=function(){go(page('maingallery','main/index.html'))};
+$('b_welcome').onclick=function(){go(HOME)};
+$('b_party').onclick=function(){go(party)};
+$('b_chat').onclick=function(){go(page('chatstyles','chat/index.html'))};
+
+/* Save As where the browser offers it (Chrome and Edge on a computer), otherwise a normal download */
+var chosen=false,me=null,accounts=[],data=null,minutes=30,made=0,active=Date.now(),deadline=0,auth=$('auth'),idle=$('idle');
+function session(){if(cur.kg==='main')f.contentWindow.postMessage({kgSession:{me:me,others:accounts.filter(function(x){return !me||x.id!==me.id}),data:data,minutes:minutes}},'*')}
+function view(id){['a_pick','a_create','a_login'].forEach(function(v){$(v).hidden=v!==id});$('a_title').textContent=id==='a_create'?'Create my account':id==='a_login'?'Welcome back':'Join the celebration'}
+function openAuth(){view('a_pick');auth.hidden=false;$('a_new').focus()}
+function enter(who){me=who;active=Date.now();auth.hidden=true;['a_create','a_login'].forEach(function(i){$(i).reset()});
+ if(!chosen){chosen=true;start();seal.classList.add('open');setTimeout(function(){go(party);seal.classList.remove('open')},800)}else session()}
+function called(first,last){var k=(first+' '+last).toLowerCase();return accounts.filter(function(x){return (x.first+' '+x.last).toLowerCase()===k})[0]}
+function make(o){var x=called(o.first,o.last);if(x){for(var k in o)x[k]=o[k];return x}o.id='u'+(++made);o.on=false;accounts.push(o);return o}
+function signedIn(x){x.on=true;accounts.forEach(function(y){if(y!==x)y.on=false});enter(x)}
+function val(i){return $(i).value.trim()}
+$('a_new').onclick=function(){view('a_create');$('c_first').focus()};$('a_old').onclick=function(){view('a_login');$('l_first').focus()};
+$('a_guest').onclick=function(){signOut();enter(null)};$('a_close').onclick=function(){auth.hidden=true};
+[].forEach.call(document.querySelectorAll('.a_back'),function(x){x.onclick=function(){view('a_pick')}});
+$('a_create').onsubmit=function(e){e.preventDefault();if(!val('c_first')||!val('c_last'))return;signedIn(make({first:val('c_first'),last:val('c_last'),team:$('c_team').value,aff:$('c_aff').value,note:val('c_note'),admin:$('c_admin').checked}))};
+/* trial login: any name and password works; a name made earlier this visit gets its details back */
+$('a_login').onsubmit=function(e){e.preventDefault();if(!val('l_first')||!val('l_last'))return;signedIn(called(val('l_first'),val('l_last'))||make({first:val('l_first'),last:val('l_last'),team:'',aff:'',note:'',admin:false}))};
+function signOut(){if(me)me.on=false;me=null;session()}
+
+/* timeout: ask first, sign out a minute later if nobody answers */
+function awake(){if(idle.hidden)active=Date.now()}
+['pointerdown','pointermove','keydown','scroll','touchstart'].forEach(function(n){addEventListener(n,awake,{passive:true})});
+function ask(){deadline=Date.now()+60000;$('i_title').textContent='Are you still there?';$('i_yes').textContent="I'm still here";$('i_no').hidden=false;idle.hidden=false;tick()}
+function tick(){
+ if(!me){return}
+ if(idle.hidden){if(Date.now()-active>minutes*60000)ask();return}
+ var left=Math.ceil((deadline-Date.now())/1000);
+ if(left>0)$('i_text').textContent='You will be signed out in '+left+' seconds.';
+ else{signOut();$('i_title').textContent='You were signed out';$('i_text').textContent='Nobody answered, so we signed you out.';$('i_yes').textContent='Sign in again';$('i_no').hidden=true}}
+setInterval(tick,1000);
+$('i_yes').onclick=function(){idle.hidden=true;active=Date.now();if(!me)openAuth()};
+$('i_no').onclick=function(){idle.hidden=true;signOut()};
+
+function fallback(x){var l=document.createElement('a');l.href=URL.createObjectURL(x.blob);l.download=x.name;document.body.appendChild(l);l.click();l.remove()}
+function save(x){
+ if(!window.showSaveFilePicker)return fallback(x);
+ showSaveFilePicker({suggestedName:x.name}).then(function(h){return h.createWritable()}).then(function(w){return w.write(x.blob).then(function(){return w.close()})})
+  .catch(function(e){if(e.name!=='AbortError')fallback(x)})}
+addEventListener('message',function(e){
+ var d=e.data;if(e.source!==f.contentWindow||!d||cur.kg==='home')return;
+ if(d.kgSave)return save(d.kgSave);
+ if(d.kgActive)return awake();
+ if(d.kgHello)return session();
+ if(d.kgAuth)return openAuth();
+ if(d.kgData){data=d.kgData;return}
+ if(d.kgMe){if(me&&d.kgMe.id===me.id){for(var k in d.kgMe)me[k]=d.kgMe[k]}return}
+ if(d.kgMinutes){minutes=d.kgMinutes;return}
+ if(d.kgDrop){accounts=accounts.filter(function(x){return x.id!==d.kgDrop});return}
+ if(d.kgSignOut){signOut();return}
+ if(!d.kg||!d.url)return;
+ var n={kg:d.kg,url:d.url,sub:d.sub||''};loaded=n.url;
+ if(same(n,cur))return;
+ past.push(cur);note(n)});
+
 a.addEventListener('play',label);a.addEventListener('pause',label);
-go.addEventListener('click',function(){
- root.classList.remove('locked');p.hidden=false;
- if(!started){started=true;play();label()}
- var t=document.createElement('p');t.className='thanks';t.textContent='Thank you for visiting';go.replaceWith(t);
- document.getElementById('s').scrollIntoView({behavior:'smooth'})});
 m.addEventListener('click',function(){if(a.paused)play();else a.pause()});
-function open(o){box.hidden=!o;sp.setAttribute('aria-expanded',o)}
-sp.addEventListener('click',function(){open(box.hidden)});
-v.addEventListener('input',setVol);
-document.addEventListener('click',function(e){if(!e.target.closest('#player'))open(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
+function openVol(o){box.hidden=!o;sp.setAttribute('aria-expanded',o)}
+sp.addEventListener('click',function(){openVol(box.hidden)});v.addEventListener('input',setVol);
+document.addEventListener('click',function(e){if(!e.target.closest('#player'))openVol(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){openVol(false);auth.hidden=true}});
+seal.addEventListener('click',function(){if(!chosen)return openAuth();start();seal.classList.add('open');setTimeout(function(){go(party);seal.classList.remove('open')},800)});
 })();
 </script>
 </body>
