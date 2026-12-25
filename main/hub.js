@@ -68,6 +68,19 @@ function avatar(n){var a=el('span','av',n.slice(0,1).toUpperCase());var h=0;for(
 var view='posts',who=null,qn=0,openPhoto=null,log,pq='',cq='',editing=null;
 var center=$('#view'),title=$('#title');
 var TITLES={posts:'Posts',chat:'Group Chat',photos:'Photos',gifts:'Gifts',rsvp:'Who is coming',teams:'Teams',games:'Games',day:'Wedding day',settings:'My settings'};
+var GAL={g_welcome:'Welcome Page Styles',g_looks:'Celebration Page Styles',g_chat:'Chat Box Styles',g_wager:'Wager Styles'};
+function thumb(label,src,cls,fn){var b=btn('thumb '+(cls||''),'',fn),i=el('img');i.src=src;i.alt='';b.appendChild(i);b.appendChild(el('span',null,label));return b}
+function gallery(){
+ var G=window.KG_GALLERY;
+ if(view==='g_chat'||view==='g_wager'){var f=el('iframe','chatpick');f.src=view==='g_chat'?'../chat/index.html':'../wagerlooks/index.html';f.title=GAL[view];return [f]}
+ var g=el('div','gal');
+ if(view==='g_welcome'){
+  g.appendChild(thumb('Current Welcome Page','thumbs/current.jpg','current',function(){up({kgHome:true})}));
+  G.welcome.forEach(function(w){g.appendChild(thumb(w[1],'../styles/thumbs/'+w[0]+'.jpg','',function(){location.replace('../styles/'+w[0]+'.html')}))});
+  return [el('p','sub','Tap any design to see it. The music plays on.'),g]}
+ var here=location.pathname.split('/').pop();
+ G.looks.forEach(function(w){var on=w[0]+'.html'===here;g.appendChild(thumb(w[1]+(on?' (showing now)':''),'thumbs/'+w[0]+'.jpg',on?'now':'',function(){if(on)go('posts');else location.replace(w[0]+'.html#posts')}))});
+ return [el('p','sub','Tap a look to try it.'),g]}
 /* text with the searched word highlighted */
 function hl(text,query){var f=document.createDocumentFragment(),low=text.toLowerCase(),q=(query||'').toLowerCase(),i=0,j;
  if(q)while((j=low.indexOf(q,i))>=0){f.appendChild(document.createTextNode(text.slice(i,j)));f.appendChild(el('mark',null,text.slice(j,j+q.length)));i=j+q.length}
@@ -250,7 +263,7 @@ var PAGES={
  teams:function(){return [grid('tiles two',TEAMS.map(function(t){
   var c=nameRow('Team '+t,accounts().filter(function(p){return p.team===t}).map(function(p){return p.id}));
   if(!me)c.appendChild(join());else c.appendChild(btn(me.team===t?'liked':'',me.team===t?'You are in ✓':'Join Team '+t,function(){me.team=t;up({kgMe:me});changed();drawPeople()}));return c}))]},
- games:function(){return [grid('tiles',[panel('The Shoe Game','Who said it first? Guess before they answer.','Play','Opens closer to the wedding'),
+ games:function(){return [grid('tiles',[wagerTile(),panel('The Shoe Game','Who said it first? Guess before they answer.','Play','Opens closer to the wedding'),
   panel('Then and Now','Match the old photo to the year.','Play','Opens closer to the wedding'),
   panel('Toast Bingo','Fill your card during the speeches.','Play','Opens closer to the wedding')])]},
  day:function(){var line=el('div','timeline');
@@ -259,19 +272,24 @@ var PAGES={
   return [line,el('p','sub','On the day, updates arrive here and by text.')]},
  settings:settings
 };
+var WAGER=window.kgWager({el:el,btn:btn,join:join,me:function(){return me},others:function(){return others},
+ guests:function(){return data.people},person:person,signIn:function(){up({kgAuth:true})},
+ refresh:function(){var y=scrollY;drawSide();render();drawPeople();scrollTo({top:y,behavior:'instant'})}});
+function wagerTile(){var c=el('section','panel tile');c.appendChild(el('h3',null,'The Wedding Wager'));c.appendChild(el('p',null,'Call it right and climb the board. Who cries first?'));
+ c.appendChild(btn('liked','Play now',function(){go('wager')}));return c}
 function render(){
- title.textContent=view==='person'?nameOf(who)+': posts and comments':view==='q'?'Truth Bombs':TITLES[view];
+ title.textContent=view==='person'?nameOf(who)+': posts and comments':view==='q'?'Truth Bombs':view==='wager'?'The Wedding Wager':GAL[view]||TITLES[view];
  $('#composebox').hidden=!onPosts();
- document.body.classList.toggle('chatview',view==='chat');document.body.classList.toggle('withside',onPosts()||view==='chat');
+ document.body.classList.toggle('chatview',view==='chat');document.body.classList.toggle('gallery',!!GAL[view]);document.body.classList.toggle('withside',onPosts()||view==='chat');
  center.className='page-'+view;center.innerHTML='';
  var hero=$('#hero');if(hero)center.appendChild(hero.content.cloneNode(true));
- PAGES[view]().forEach(function(n){center.appendChild(n)});
- $$('[data-w="nav"] a').forEach(function(a){a.classList.toggle('cur',a.dataset.v===(view==='q'?'posts':view));if(a.dataset.v==='settings')a.hidden=!me});
+ (view==='wager'?WAGER.page():GAL[view]?gallery():PAGES[view]()).forEach(function(n){center.appendChild(n)});
+ $$('[data-w="nav"] a').forEach(function(a){a.classList.toggle('cur',a.dataset.v===(view==='q'?'posts':view==='wager'?'games':view));if(a.dataset.v==='settings')a.hidden=!me});
  if(openPhoto){if(data.posts.indexOf(openPhoto)<0)close_();else draw()}
  measure()}
 /* the start page keeps a history for its Back button, so tell it where we are */
 function report(){up({kg:'main',url:location.href.split('#')[0],sub:view==='person'?'person:'+who:view==='q'?'q:'+qn:view})}
-function setSub(s){editing=null;if(s.indexOf('person:')===0){view='person';who=s.slice(7)}else if(s.indexOf('q:')===0){view='q';qn=+s.slice(2)||0;who=null}else{view=TITLES[s]?s:'posts';who=null}
+function setSub(s){editing=null;if(s.indexOf('person:')===0){view='person';who=s.slice(7)}else if(s.indexOf('q:')===0){view='q';qn=+s.slice(2)||0;who=null}else{view=TITLES[s]||GAL[s]||s==='wager'?s:'posts';who=null}
  if(!onPosts())pq='';if(view!=='chat')cq=''}
 
 /* ---- the left column extras: chat search on the chat page, post search and Truth Bombs on Posts ---- */
@@ -282,7 +300,8 @@ function placeSide(){var phone=innerWidth<=900,dock=$('.chatdock'),before=center
  if(!phone){if(sideBox.parentNode!==sideHome)sideHome.appendChild(sideBox)}
  else if(view==='chat'){if(sideBox.nextSibling!==dock)dock.parentNode.insertBefore(sideBox,dock)}
  else if(sideBox.nextSibling!==before)before.parentNode.insertBefore(sideBox,before)}
-function drawSide(){placeSide();$$('[data-side]').forEach(function(box){box.innerHTML='';box.hidden=!(onPosts()||view==='chat');
+function drawSide(){placeSide();$$('[data-side]').forEach(function(box){box.innerHTML='';box.hidden=!(onPosts()||view==='chat'||view==='wager');
+ if(view==='wager'){WAGER.winners(box);return}
  if(view==='chat'){box.appendChild(search('Search the chat',cq,function(v){cq=v;drawChat();log.scrollTop=0}));return}
  if(!onPosts())return;
  box.appendChild(search('Search posts',pq,function(v){pq=v;render()}));
@@ -293,7 +312,7 @@ function drawSide(){placeSide();$$('[data-side]').forEach(function(box){box.inne
 
 /* everything above the line is locked, so a new page simply starts at the top */
 function top_(){scrollTo({top:0,behavior:'instant'})}
-function go(v){setSub(v);drawSide();render();drawChat();drawPeople();report();top_()}
+function go(v){WAGER.close();setSub(v);drawSide();render();drawChat();drawPeople();report();top_()}
 function person(id){go('person:'+id)}
 
 /* ---- saving a photo ---- */
@@ -332,6 +351,8 @@ function line(p,on){
  TEAMS.forEach(function(team){var c=el('span','team '+team[0],p.team===team?'♥':'');if(p.team===team)c.setAttribute('aria-label','Team '+team);b.appendChild(c)});
  return b}
 function drawPeople(){$$('[data-w="people"]').forEach(function(box){box.innerHTML='';
+ box.parentNode.querySelector('h3').textContent=view==='wager'?'Leaderboard':'Online';
+ if(view==='wager'){WAGER.board(box);return}
  var head=el('div','teamhead');head.appendChild(el('span'));head.appendChild(el('span','team K','K'));head.appendChild(el('span','team G','G'));head.children[1].title='Team Katherine';head.children[2].title='Team Grant';box.appendChild(head);
  if(me){var mineList=el('div','plist');mineList.appendChild(line(me,true));box.appendChild(mineList)}
  var rest=everyone().filter(function(p){return !(me&&couple(me.first)&&couple(p.first)===couple(me.first))});
@@ -348,7 +369,8 @@ function measure(){var head=$('.top').offsetHeight,menu=$('.menu'),wide=innerWid
   panel.style.height=tall}
  root.setProperty('--chath',chat.offsetHeight+'px')}
 
-function redraw(){var c=$('#chat');c.innerHTML='';c.appendChild(groupChat());compose($('[data-w="compose"]'));if(!TITLES[view]&&view!=='person'&&view!=='q')view='posts';if(view==='person'&&!find(who)){view='posts';who=null}drawSide();render();drawChat();drawPeople();measure()}
+function redraw(){var c=$('#chat');c.innerHTML='';c.appendChild(groupChat());compose($('[data-w="compose"]'));if(!TITLES[view]&&!GAL[view]&&view!=='wager'&&view!=='person'&&view!=='q')view='posts';if(view==='person'&&!find(who)){view='posts';who=null}drawSide();render();drawChat();drawPeople();measure()}
+addEventListener('message',function(e){if(e.data&&e.data.kgActive)up({kgActive:true})});
 addEventListener('message',function(e){if(!framed||e.source!==parent||!e.data)return;var s=e.data.kgSession;
  if(e.data.kgGo){close_();setSub(e.data.kgGo);drawSide();render();drawChat();drawPeople();top_()}
  if(s){var was=me&&me.id;me=s.me;others=s.others||[];if(me&&couple(me.first)&&(!me.team||!me.aff)){me.team=me.team||(couple(me.first)==='Bride'?'Katherine':'Grant');me.aff=me.aff||couple(me.first);up({kgMe:me})}minutes=s.minutes||30;if(s.data){data=s.data;openPhoto&&close_()}
