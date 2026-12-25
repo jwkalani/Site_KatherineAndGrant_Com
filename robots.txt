@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://katherineandgrant.com/sitemap.xml
